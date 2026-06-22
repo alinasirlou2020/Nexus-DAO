@@ -1,0 +1,28 @@
+$ slither .
+'forge clean' running (wd: C:\Users\alina\OneDrive\Dokumenter\Blockchain\Projects\Governor_DAO)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: C:\Users\alina\OneDrive\Dokumenter\Blockchain\Projects\Governor_DAO)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+Governor.execute(address[],uint256[],bytes[],string) (src/Governor.sol#186-207) sends eth to arbitrary user
+        Dangerous calls:
+        - (success,None) = targets[i].call{value: values[i]}(calldatas[i]) (src/Governor.sol#200)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: calls-loop
+Governor.execute(address[],uint256[],bytes[],string) (src/Governor.sol#186-207) has external calls inside a loop: (success,None) = targets[i].call{value: values[i]}(calldatas[i]) (src/Governor.sol#200)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation/#calls-inside-a-loop
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in Governor.execute(address[],uint256[],bytes[],string) (src/Governor.sol#186-207):
+        External calls:
+        - (success,None) = targets[i].call{value: values[i]}(calldatas[i]) (src/Governor.sol#200)
+        Event emitted after the call(s):
+        - ProposalExecuted(proposalId) (src/Governor.sol#204)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in Governor.execute(address[],uint256[],bytes[],string) (src/Governor.sol#186-207):
+        - (success,None) = targets[i].call{value: values[i]}(calldatas[i]) (src/Governor.sol#200)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (39 contracts with 101 detectors), 4 result(s) found
