@@ -83,12 +83,15 @@ contract Governor {
         string memory description
     ) public returns (uint256) {
         require(
-            targets.length == values.length && targets.length == calldatas.length, "Governor: invalid proposal length"
+            targets.length == values.length && targets.length == calldatas.length,
+            "Governor: invalid proposal length"
         );
         require(targets.length > 0, "Governor: empty proposal");
 
         // Calculate a unique proposal ID based on execution parameters and description hash
-        uint256 proposalId = uint256(keccak256(abi.encode(targets, values, calldatas, keccak256(bytes(description)))));
+        uint256 proposalId = uint256(
+            keccak256(abi.encode(targets, values, calldatas, keccak256(bytes(description))))
+        );
         require(proposals[proposalId].proposer == address(0), "Governor: proposal already exists");
 
         uint256 startBlock = block.number + VOTING_DELAY;
@@ -189,7 +192,9 @@ contract Governor {
         bytes[] memory calldatas,
         string memory description
     ) public payable returns (uint256) {
-        uint256 proposalId = uint256(keccak256(abi.encode(targets, values, calldatas, keccak256(bytes(description)))));
+        uint256 proposalId = uint256(
+            keccak256(abi.encode(targets, values, calldatas, keccak256(bytes(description))))
+        );
         require(state(proposalId) == ProposalState.Succeeded, "Governor: proposal not succeeded");
 
         Proposal storage proposal = proposals[proposalId];
@@ -197,7 +202,7 @@ contract Governor {
 
         // Sequentially execute low-level calls to target contracts
         for (uint256 i = 0; i < targets.length; i++) {
-            (bool success,) = targets[i].call{value: values[i]}(calldatas[i]);
+            (bool success,) = targets[i].call{ value: values[i] }(calldatas[i]);
             require(success, "Governor: underlying transaction execution reverted");
         }
 

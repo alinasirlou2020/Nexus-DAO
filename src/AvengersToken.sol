@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {ERC20Burnable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
-import {ERC20Pausable} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol";
-import {ERC20Votes} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol";
-import {ERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
-import {Nonces} from "@openzeppelin/contracts/utils/Nonces.sol";
-import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
+import { ERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import { ERC20Burnable } from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import { ERC20Pausable } from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Pausable.sol";
+import { ERC20Votes } from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Votes.sol";
+import { ERC20Permit } from "@openzeppelin/contracts/token/ERC20/extensions/ERC20Permit.sol";
+import { Nonces } from "@openzeppelin/contracts/utils/Nonces.sol";
+import { AccessControl } from "@openzeppelin/contracts/access/AccessControl.sol";
 
 /**
  * @author Ali Nasirlou
@@ -15,7 +15,14 @@ import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
  * @notice Governance token for the ecosystem - utilized for voting, staking in Wakanda pools, and ecosystem access.
  * @dev Built on top of OpenZeppelin ERC20 extensions. Hard-capped supply with no post-deployment minting capabilities.
  */
-contract AvengersToken is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, ERC20Votes, AccessControl {
+contract AvengersToken is
+    ERC20,
+    ERC20Burnable,
+    ERC20Pausable,
+    ERC20Permit,
+    ERC20Votes,
+    AccessControl
+{
     // ----------------------------------------------------------------------
     // Roles
     // ----------------------------------------------------------------------
@@ -79,7 +86,10 @@ contract AvengersToken is ERC20, ERC20Burnable, ERC20Pausable, ERC20Permit, ERC2
     /**
      * @dev Hook that is called after any transfer of tokens. Melds ERC20Pausable and ERC20Votes logic.
      */
-    function _update(address from, address to, uint256 value) internal override(ERC20, ERC20Pausable, ERC20Votes) {
+    function _update(address from, address to, uint256 value)
+        internal
+        override(ERC20, ERC20Pausable, ERC20Votes)
+    {
         super._update(from, to, value);
     }
 

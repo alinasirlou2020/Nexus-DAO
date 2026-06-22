@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.24;
 
-import {Test} from "forge-std/Test.sol";
-import {Governor} from "../src/Governor.sol";
-import {AvengersToken} from "../src/AvengersToken.sol";
+import { Test } from "forge-std/Test.sol";
+import { Governor } from "../src/Governor.sol";
+import { AvengersToken } from "../src/AvengersToken.sol";
 
 /**
  * @title Mock Target Contract (Box)
